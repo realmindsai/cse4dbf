@@ -151,7 +151,77 @@
     Built for CSE4DBF &mdash; In the spirit of Professor Wenny Rahayu, La Trobe University
   </footer>
 
+  <script src="https://sql.js.org/dist/sql-wasm.js"></script>
   <script>
+    // ABOUTME: SQL.js initialization and Star Wars database schema creation.
+    // ABOUTME: Creates 6 tables with foreign key relationships for the tutorial.
+
+    let db;
+    window.dbReady = false;
+
+    async function initDatabase() {
+      const SQL = await initSqlJs({
+        locateFile: file => `https://sql.js.org/dist/${file}`
+      });
+      db = new SQL.Database();
+      window.db = db;
+
+      db.run(`
+        CREATE TABLE planets (
+          id INTEGER PRIMARY KEY,
+          name TEXT NOT NULL,
+          region TEXT,
+          population INTEGER,
+          climate TEXT
+        );
+
+        CREATE TABLE characters (
+          id INTEGER PRIMARY KEY,
+          name TEXT NOT NULL,
+          species TEXT,
+          homeworld_id INTEGER REFERENCES planets(id),
+          affiliation TEXT,
+          force_sensitive INTEGER DEFAULT 0,
+          midi_chlorian_count INTEGER
+        );
+
+        CREATE TABLE starships (
+          id INTEGER PRIMARY KEY,
+          name TEXT NOT NULL,
+          class TEXT,
+          crew_capacity INTEGER,
+          hyperdrive_rating REAL,
+          cost_credits INTEGER
+        );
+
+        CREATE TABLE battles (
+          id INTEGER PRIMARY KEY,
+          name TEXT NOT NULL,
+          planet_id INTEGER REFERENCES planets(id),
+          era TEXT,
+          outcome TEXT
+        );
+
+        CREATE TABLE battle_participants (
+          id INTEGER PRIMARY KEY,
+          battle_id INTEGER REFERENCES battles(id),
+          character_id INTEGER REFERENCES characters(id),
+          role TEXT,
+          survived INTEGER DEFAULT 1
+        );
+
+        CREATE TABLE character_starships (
+          character_id INTEGER REFERENCES characters(id),
+          starship_id INTEGER REFERENCES starships(id),
+          PRIMARY KEY (character_id, starship_id)
+        );
+      `);
+
+      window.dbReady = true;
+    }
+
+    initDatabase();
+
     document.getElementById('schema-toggle').addEventListener('click', function() {
       document.getElementById('schema-panel').classList.toggle('schema-visible');
     });

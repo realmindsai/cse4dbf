@@ -4,8 +4,157 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The SQL Academy — Star Wars Edition</title>
+  <style>
+    /* ABOUTME: Dark Star Wars theme with gold accents for the SQL tutorial. */
+    /* ABOUTME: Two-column layout with sticky schema sidebar and scrollable tutorial content. */
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #1a1a2e;
+      color: #e0e0e0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: #0d0d1a;
+      border-bottom: 2px solid #ffd700;
+      padding: 1.5rem 2rem;
+      text-align: center;
+    }
+
+    #main-title {
+      color: #ffd700;
+      font-size: 2rem;
+      font-family: 'Georgia', serif;
+      letter-spacing: 2px;
+    }
+
+    #subtitle {
+      color: #a0a0b0;
+      font-size: 0.95rem;
+      margin-top: 0.3rem;
+      font-style: italic;
+    }
+
+    #app {
+      display: flex;
+      min-height: calc(100vh - 120px);
+    }
+
+    #schema-panel {
+      width: 280px;
+      min-width: 280px;
+      background-color: #12122a;
+      border-right: 1px solid #333;
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    #schema-panel h2 {
+      color: #ffd700;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #333;
+    }
+
+    #tutorial-content {
+      flex: 1;
+      padding: 2rem;
+      max-width: 900px;
+    }
+
+    #schema-toggle {
+      display: none;
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      background: #ffd700;
+      color: #0d0d1a;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 1000;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      background-color: #0d0d1a;
+      border-top: 1px solid #333;
+      padding: 1rem 2rem;
+      text-align: center;
+      color: #666;
+      font-size: 0.85rem;
+    }
+
+    code {
+      background-color: #0d0d1a;
+      color: #ffd700;
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+
+    @media (max-width: 768px) {
+      #schema-panel {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 85%;
+        height: 100vh;
+        z-index: 999;
+        border-right: 2px solid #ffd700;
+      }
+
+      #schema-panel.schema-visible {
+        display: block;
+      }
+
+      #schema-toggle {
+        display: block;
+      }
+
+      #tutorial-content {
+        padding: 1rem;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h1 id="main-title">The SQL Academy</h1>
+  <header>
+    <h1 id="main-title">The SQL Academy</h1>
+    <p id="subtitle">In the spirit of Professor Wenny Rahayu, La Trobe University</p>
+  </header>
+
+  <div id="app">
+    <aside id="schema-panel">
+      <h2>Database Schema</h2>
+    </aside>
+    <main id="tutorial-content">
+    </main>
+  </div>
+
+  <button id="schema-toggle">Schema</button>
+
+  <footer>
+    Built for CSE4DBF &mdash; In the spirit of Professor Wenny Rahayu, La Trobe University
+  </footer>
+
+  <script>
+    document.getElementById('schema-toggle').addEventListener('click', function() {
+      document.getElementById('schema-panel').classList.toggle('schema-visible');
+    });
+  </script>
 </body>
 </html>

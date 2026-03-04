@@ -217,6 +217,168 @@
         );
       `);
 
+      // Planets (15 rows)
+      db.run(`
+        INSERT INTO planets VALUES (1, 'Tatooine', 'Outer Rim', 200000, 'desert');
+        INSERT INTO planets VALUES (2, 'Coruscant', 'Core', 1000000000000, 'temperate');
+        INSERT INTO planets VALUES (3, 'Naboo', 'Mid Rim', 4500000000, 'temperate');
+        INSERT INTO planets VALUES (4, 'Hoth', 'Outer Rim', 0, 'frozen');
+        INSERT INTO planets VALUES (5, 'Endor', 'Outer Rim', 30000000, 'forest');
+        INSERT INTO planets VALUES (6, 'Dagobah', 'Outer Rim', 0, 'swamp');
+        INSERT INTO planets VALUES (7, 'Kashyyyk', 'Mid Rim', 45000000, 'tropical');
+        INSERT INTO planets VALUES (8, 'Mustafar', 'Outer Rim', 20000, 'volcanic');
+        INSERT INTO planets VALUES (9, 'Kamino', 'Extragalactic', 1000000000, 'ocean');
+        INSERT INTO planets VALUES (10, 'Alderaan', 'Core', 2000000000, 'temperate');
+        INSERT INTO planets VALUES (11, 'Bespin', 'Outer Rim', 6000000, 'gas giant');
+        INSERT INTO planets VALUES (12, 'Jakku', 'Western Reaches', 0, 'desert');
+        INSERT INTO planets VALUES (13, 'Mandalore', 'Outer Rim', 4000000, 'varied');
+        INSERT INTO planets VALUES (14, 'Scarif', 'Outer Rim', 0, 'tropical');
+        INSERT INTO planets VALUES (15, 'Geonosis', 'Outer Rim', 100000000000, 'arid');
+      `);
+
+      // Characters (35 rows)
+      db.run(`
+        INSERT INTO characters VALUES (1, 'Luke Skywalker', 'Human', 1, 'Rebel Alliance', 1, 14500);
+        INSERT INTO characters VALUES (2, 'Leia Organa', 'Human', 10, 'Rebel Alliance', 1, 14200);
+        INSERT INTO characters VALUES (3, 'Han Solo', 'Human', 2, 'Rebel Alliance', 0, NULL);
+        INSERT INTO characters VALUES (4, 'Darth Vader', 'Human', 1, 'Galactic Empire', 1, 27700);
+        INSERT INTO characters VALUES (5, 'Emperor Palpatine', 'Human', 3, 'Galactic Empire', 1, 20500);
+        INSERT INTO characters VALUES (6, 'Obi-Wan Kenobi', 'Human', 1, 'Jedi Order', 1, 13400);
+        INSERT INTO characters VALUES (7, 'Yoda', 'Unknown', 6, 'Jedi Order', 1, 17700);
+        INSERT INTO characters VALUES (8, 'Chewbacca', 'Wookiee', 7, 'Rebel Alliance', 0, NULL);
+        INSERT INTO characters VALUES (9, 'R2-D2', 'Droid', 3, 'Rebel Alliance', 0, NULL);
+        INSERT INTO characters VALUES (10, 'C-3PO', 'Droid', 1, 'Rebel Alliance', 0, NULL);
+        INSERT INTO characters VALUES (11, 'Lando Calrissian', 'Human', 11, 'Rebel Alliance', 0, NULL);
+        INSERT INTO characters VALUES (12, 'Boba Fett', 'Human', 9, 'Neutral', 0, NULL);
+        INSERT INTO characters VALUES (13, 'Darth Maul', 'Zabrak', 6, 'Sith', 1, 12000);
+        INSERT INTO characters VALUES (14, 'Mace Windu', 'Human', 2, 'Jedi Order', 1, 12000);
+        INSERT INTO characters VALUES (15, 'Qui-Gon Jinn', 'Human', 2, 'Jedi Order', 1, 10000);
+        INSERT INTO characters VALUES (16, 'Padme Amidala', 'Human', 3, 'Galactic Republic', 0, NULL);
+        INSERT INTO characters VALUES (17, 'Anakin Skywalker', 'Human', 1, 'Jedi Order', 1, 27700);
+        INSERT INTO characters VALUES (18, 'Count Dooku', 'Human', 2, 'Sith', 1, 13500);
+        INSERT INTO characters VALUES (19, 'General Grievous', 'Kaleesh', 7, 'Separatists', 0, NULL);
+        INSERT INTO characters VALUES (20, 'Ahsoka Tano', 'Togruta', 2, 'Jedi Order', 1, 11000);
+        INSERT INTO characters VALUES (21, 'Rey', 'Human', 12, 'Resistance', 1, 14000);
+        INSERT INTO characters VALUES (22, 'Finn', 'Human', 12, 'Resistance', 0, NULL);
+        INSERT INTO characters VALUES (23, 'Poe Dameron', 'Human', 12, 'Resistance', 0, NULL);
+        INSERT INTO characters VALUES (24, 'Kylo Ren', 'Human', 2, 'First Order', 1, 14500);
+        INSERT INTO characters VALUES (25, 'Jyn Erso', 'Human', 2, 'Rebel Alliance', 0, NULL);
+        INSERT INTO characters VALUES (26, 'Cassian Andor', 'Human', 2, 'Rebel Alliance', 0, NULL);
+        INSERT INTO characters VALUES (27, 'Wedge Antilles', 'Human', 2, 'Rebel Alliance', 0, NULL);
+        INSERT INTO characters VALUES (28, 'Admiral Ackbar', 'Mon Calamari', 2, 'Rebel Alliance', 0, NULL);
+        INSERT INTO characters VALUES (29, 'Mon Mothma', 'Human', 2, 'Rebel Alliance', 0, NULL);
+        INSERT INTO characters VALUES (30, 'Grand Moff Tarkin', 'Human', 2, 'Galactic Empire', 0, NULL);
+        INSERT INTO characters VALUES (31, 'Jabba the Hutt', 'Hutt', 1, 'Neutral', 0, NULL);
+        INSERT INTO characters VALUES (32, 'Saw Gerrera', 'Human', 2, 'Rebel Alliance', 0, NULL);
+        INSERT INTO characters VALUES (33, 'Nien Nunb', 'Sullustan', 2, 'Rebel Alliance', 0, NULL);
+        INSERT INTO characters VALUES (34, 'Wicket', 'Ewok', 5, 'Rebel Alliance', 0, NULL);
+        INSERT INTO characters VALUES (35, 'Captain Phasma', 'Human', 2, 'First Order', 0, NULL);
+      `);
+
+      // Starships (15 rows)
+      db.run(`
+        INSERT INTO starships VALUES (1, 'X-Wing', 'Starfighter', 1, 1.0, 149999);
+        INSERT INTO starships VALUES (2, 'TIE Fighter', 'Starfighter', 1, NULL, 60000);
+        INSERT INTO starships VALUES (3, 'Millennium Falcon', 'Freighter', 6, 0.5, 100000);
+        INSERT INTO starships VALUES (4, 'Star Destroyer', 'Capital Ship', 47060, 2.0, 150000000);
+        INSERT INTO starships VALUES (5, 'Death Star', 'Space Station', 342953, 4.0, 1000000000000);
+        INSERT INTO starships VALUES (6, 'A-Wing', 'Starfighter', 1, 1.3, 175000);
+        INSERT INTO starships VALUES (7, 'B-Wing', 'Starfighter', 1, 2.0, 220000);
+        INSERT INTO starships VALUES (8, 'Y-Wing', 'Bomber', 2, 1.0, 134999);
+        INSERT INTO starships VALUES (9, 'Slave I', 'Patrol Craft', 1, 3.0, 120000);
+        INSERT INTO starships VALUES (10, 'Naboo Starfighter', 'Starfighter', 1, 1.8, 200000);
+        INSERT INTO starships VALUES (11, 'Jedi Interceptor', 'Starfighter', 1, 1.0, 180000);
+        INSERT INTO starships VALUES (12, 'Lambda Shuttle', 'Shuttle', 20, 1.0, 240000);
+        INSERT INTO starships VALUES (13, 'Super Star Destroyer', 'Capital Ship', 280734, 2.0, 500000000);
+        INSERT INTO starships VALUES (14, 'Home One', 'Capital Ship', 5402, 1.0, 104000000);
+        INSERT INTO starships VALUES (15, 'Ghost', 'Freighter', 7, 2.0, 98000);
+      `);
+
+      // Battles (10 rows)
+      db.run(`
+        INSERT INTO battles VALUES (1, 'Battle of Yavin', 1, 'Original Trilogy', 'Rebel Victory');
+        INSERT INTO battles VALUES (2, 'Battle of Hoth', 4, 'Original Trilogy', 'Imperial Victory');
+        INSERT INTO battles VALUES (3, 'Battle of Endor', 5, 'Original Trilogy', 'Rebel Victory');
+        INSERT INTO battles VALUES (4, 'Battle of Naboo', 3, 'Prequel Trilogy', 'Naboo Victory');
+        INSERT INTO battles VALUES (5, 'Battle of Geonosis', 15, 'Prequel Trilogy', 'Republic Victory');
+        INSERT INTO battles VALUES (6, 'Battle of Coruscant', 2, 'Prequel Trilogy', 'Republic Victory');
+        INSERT INTO battles VALUES (7, 'Battle of Scarif', 14, 'Original Trilogy', 'Rebel Victory');
+        INSERT INTO battles VALUES (8, 'Battle of Starkiller Base', 12, 'Sequel Trilogy', 'Resistance Victory');
+        INSERT INTO battles VALUES (9, 'Battle of Mustafar', 8, 'Prequel Trilogy', 'Sith Victory');
+        INSERT INTO battles VALUES (10, 'Duel on Cloud City', 11, 'Original Trilogy', 'Imperial Victory');
+      `);
+
+      // Battle Participants (42 rows)
+      db.run(`
+        INSERT INTO battle_participants VALUES (1, 1, 1, 'Pilot', 1);
+        INSERT INTO battle_participants VALUES (2, 1, 3, 'Pilot', 1);
+        INSERT INTO battle_participants VALUES (3, 1, 4, 'Pilot', 1);
+        INSERT INTO battle_participants VALUES (4, 1, 27, 'Pilot', 1);
+        INSERT INTO battle_participants VALUES (5, 1, 30, 'Commander', 0);
+        INSERT INTO battle_participants VALUES (6, 2, 1, 'Pilot', 1);
+        INSERT INTO battle_participants VALUES (7, 2, 3, 'Pilot', 1);
+        INSERT INTO battle_participants VALUES (8, 2, 2, 'Commander', 1);
+        INSERT INTO battle_participants VALUES (9, 2, 4, 'Commander', 1);
+        INSERT INTO battle_participants VALUES (10, 2, 8, 'Soldier', 1);
+        INSERT INTO battle_participants VALUES (11, 3, 1, 'Jedi', 1);
+        INSERT INTO battle_participants VALUES (12, 3, 3, 'Soldier', 1);
+        INSERT INTO battle_participants VALUES (13, 3, 2, 'Commander', 1);
+        INSERT INTO battle_participants VALUES (14, 3, 8, 'Soldier', 1);
+        INSERT INTO battle_participants VALUES (15, 3, 11, 'Pilot', 1);
+        INSERT INTO battle_participants VALUES (16, 3, 4, 'Sith', 0);
+        INSERT INTO battle_participants VALUES (17, 3, 5, 'Sith', 0);
+        INSERT INTO battle_participants VALUES (18, 3, 34, 'Soldier', 1);
+        INSERT INTO battle_participants VALUES (19, 3, 33, 'Pilot', 1);
+        INSERT INTO battle_participants VALUES (20, 4, 15, 'Jedi', 0);
+        INSERT INTO battle_participants VALUES (21, 4, 6, 'Jedi', 1);
+        INSERT INTO battle_participants VALUES (22, 4, 16, 'Commander', 1);
+        INSERT INTO battle_participants VALUES (23, 4, 13, 'Sith', 0);
+        INSERT INTO battle_participants VALUES (24, 5, 6, 'Jedi', 1);
+        INSERT INTO battle_participants VALUES (25, 5, 17, 'Jedi', 1);
+        INSERT INTO battle_participants VALUES (26, 5, 14, 'Jedi', 1);
+        INSERT INTO battle_participants VALUES (27, 5, 18, 'Sith', 1);
+        INSERT INTO battle_participants VALUES (28, 5, 16, 'Senator', 1);
+        INSERT INTO battle_participants VALUES (29, 6, 17, 'Jedi', 1);
+        INSERT INTO battle_participants VALUES (30, 6, 6, 'Jedi', 1);
+        INSERT INTO battle_participants VALUES (31, 6, 5, 'Sith', 1);
+        INSERT INTO battle_participants VALUES (32, 6, 19, 'Commander', 0);
+        INSERT INTO battle_participants VALUES (33, 7, 25, 'Soldier', 0);
+        INSERT INTO battle_participants VALUES (34, 7, 26, 'Soldier', 0);
+        INSERT INTO battle_participants VALUES (35, 7, 32, 'Soldier', 0);
+        INSERT INTO battle_participants VALUES (36, 8, 21, 'Jedi', 1);
+        INSERT INTO battle_participants VALUES (37, 8, 22, 'Soldier', 1);
+        INSERT INTO battle_participants VALUES (38, 8, 23, 'Pilot', 1);
+        INSERT INTO battle_participants VALUES (39, 8, 24, 'Sith', 1);
+        INSERT INTO battle_participants VALUES (40, 9, 17, 'Jedi', 1);
+        INSERT INTO battle_participants VALUES (41, 9, 6, 'Jedi', 1);
+        INSERT INTO battle_participants VALUES (42, 10, 1, 'Jedi', 1);
+        INSERT INTO battle_participants VALUES (43, 10, 4, 'Sith', 1);
+      `);
+
+      // Character-Starship links (20 rows)
+      db.run(`
+        INSERT INTO character_starships VALUES (1, 1);
+        INSERT INTO character_starships VALUES (3, 3);
+        INSERT INTO character_starships VALUES (4, 2);
+        INSERT INTO character_starships VALUES (8, 3);
+        INSERT INTO character_starships VALUES (27, 1);
+        INSERT INTO character_starships VALUES (11, 3);
+        INSERT INTO character_starships VALUES (12, 9);
+        INSERT INTO character_starships VALUES (23, 1);
+        INSERT INTO character_starships VALUES (17, 11);
+        INSERT INTO character_starships VALUES (17, 10);
+        INSERT INTO character_starships VALUES (6, 11);
+        INSERT INTO character_starships VALUES (6, 1);
+        INSERT INTO character_starships VALUES (33, 3);
+        INSERT INTO character_starships VALUES (28, 14);
+        INSERT INTO character_starships VALUES (1, 11);
+        INSERT INTO character_starships VALUES (4, 12);
+        INSERT INTO character_starships VALUES (27, 8);
+        INSERT INTO character_starships VALUES (3, 8);
+        INSERT INTO character_starships VALUES (15, 10);
+        INSERT INTO character_starships VALUES (2, 12);
+      `);
+
       window.dbReady = true;
     }
 

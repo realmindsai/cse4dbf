@@ -74,3 +74,52 @@ test('characters table has correct columns', async ({ page }) => {
     'affiliation', 'force_sensitive', 'midi_chlorian_count'
   ]);
 });
+
+test('planets table has data', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForFunction(() => window.dbReady === true, null, { timeout: 15000 });
+  const count = await page.evaluate(() => {
+    return window.db.exec("SELECT COUNT(*) FROM planets")[0].values[0][0];
+  });
+  expect(count).toBeGreaterThanOrEqual(12);
+});
+
+test('characters table has data', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForFunction(() => window.dbReady === true, null, { timeout: 15000 });
+  const count = await page.evaluate(() => {
+    return window.db.exec("SELECT COUNT(*) FROM characters")[0].values[0][0];
+  });
+  expect(count).toBeGreaterThanOrEqual(30);
+});
+
+test('Luke Skywalker exists and is force sensitive', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForFunction(() => window.dbReady === true, null, { timeout: 15000 });
+  const result = await page.evaluate(() => {
+    const r = window.db.exec(
+      "SELECT name, force_sensitive FROM characters WHERE name = 'Luke Skywalker'"
+    );
+    return r[0].values[0];
+  });
+  expect(result[0]).toBe('Luke Skywalker');
+  expect(result[1]).toBe(1);
+});
+
+test('battle_participants links characters to battles', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForFunction(() => window.dbReady === true, null, { timeout: 15000 });
+  const count = await page.evaluate(() => {
+    return window.db.exec("SELECT COUNT(*) FROM battle_participants")[0].values[0][0];
+  });
+  expect(count).toBeGreaterThanOrEqual(20);
+});
+
+test('character_starships has many-to-many data', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForFunction(() => window.dbReady === true, null, { timeout: 15000 });
+  const count = await page.evaluate(() => {
+    return window.db.exec("SELECT COUNT(*) FROM character_starships")[0].values[0][0];
+  });
+  expect(count).toBeGreaterThanOrEqual(15);
+});

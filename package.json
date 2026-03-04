@@ -1,0 +1,13 @@
+{
+  "name": "cse4dbf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive SQL Tutorial — Star Wars Edition",
+  "scripts": {
+    "test": "npx playwright test",
+    "serve": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0"
+  }
+}

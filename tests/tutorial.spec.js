@@ -181,7 +181,10 @@ test('schema panel lists all 6 tables', async ({ page }) => {
 
 test('schema panel shows column names for characters table', async ({ page }) => {
   await page.goto('/');
-  const charColumns = page.locator('#schema-panel .schema-table').filter({ hasText: 'characters' }).locator('.schema-column');
+  const charTable = page.locator('#schema-panel .schema-table').filter({
+    has: page.locator('.schema-table-name', { hasText: /^characters$/ })
+  });
+  const charColumns = charTable.locator('.schema-column');
   await expect(charColumns).toHaveCount(7);
 });
 

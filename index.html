@@ -43,6 +43,7 @@
       min-height: calc(100vh - 120px);
     }
 
+    /* Schema Panel */
     #schema-panel {
       width: 280px;
       min-width: 280px;
@@ -65,12 +66,195 @@
       border-bottom: 1px solid #333;
     }
 
+    .schema-table {
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #222;
+    }
+
+    .schema-table-name {
+      color: #ffd700;
+      font-weight: bold;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.25rem;
+    }
+
+    .schema-column {
+      font-size: 0.78rem;
+      color: #b0b0c0;
+      padding-left: 0.5rem;
+      font-family: 'Courier New', monospace;
+    }
+
+    .schema-column .pk {
+      color: #ffd700;
+      font-weight: bold;
+    }
+
+    .schema-column .fk-indicator {
+      color: #4fc3f7;
+    }
+
+    /* Tutorial Content */
     #tutorial-content {
       flex: 1;
       padding: 2rem;
       max-width: 900px;
     }
 
+    .tutorial-section {
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid #333;
+    }
+
+    .section-title {
+      color: #ffd700;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      font-family: 'Georgia', serif;
+    }
+
+    .section-explanation {
+      margin-bottom: 1.5rem;
+      line-height: 1.8;
+    }
+
+    .section-explanation p {
+      margin-bottom: 0.8rem;
+    }
+
+    .example-block {
+      margin-bottom: 1.5rem;
+    }
+
+    .example-block h3 {
+      color: #ccc;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .example-block p {
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .explore-prompt {
+      background-color: #1e1e3a;
+      border-left: 3px solid #ffd700;
+      padding: 0.8rem 1rem;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* SQL Editor */
+    .editor-block {
+      margin: 0.5rem 0 1rem 0;
+    }
+
+    .sql-editor {
+      width: 100%;
+      min-height: 80px;
+      background-color: #0d0d1a;
+      color: #e0e0e0;
+      border: 1px solid #ffd700;
+      border-radius: 4px;
+      padding: 0.75rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .sql-editor:focus {
+      outline: none;
+      border-color: #ffea00;
+      box-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+    }
+
+    .run-btn {
+      background-color: #ffd700;
+      color: #0d0d1a;
+      border: none;
+      padding: 0.4rem 1rem;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 0.3rem;
+      font-size: 0.85rem;
+      transition: background-color 0.2s;
+    }
+
+    .run-btn:hover {
+      background-color: #ffea00;
+    }
+
+    /* Results Table */
+    .results-container {
+      margin-top: 0.5rem;
+      overflow-x: auto;
+    }
+
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      font-family: 'Courier New', monospace;
+    }
+
+    .results-table th {
+      background-color: #2a2a4a;
+      color: #ffd700;
+      padding: 0.4rem 0.6rem;
+      text-align: left;
+      border: 1px solid #444;
+    }
+
+    .results-table td {
+      padding: 0.3rem 0.6rem;
+      border: 1px solid #333;
+    }
+
+    .results-table tbody tr:nth-child(even) {
+      background-color: #1e1e35;
+    }
+
+    .results-table tbody tr:nth-child(odd) {
+      background-color: #16162b;
+    }
+
+    .query-error {
+      color: #ff6b6b;
+      background-color: #2a1a1a;
+      border-left: 3px solid #ff4444;
+      padding: 0.5rem 0.75rem;
+      margin-top: 0.5rem;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* Loading Indicator */
+    #loading-indicator {
+      text-align: center;
+      padding: 2rem;
+      color: #ffd700;
+      font-style: italic;
+    }
+
+    code {
+      background-color: #0d0d1a;
+      color: #ffd700;
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9em;
+    }
+
+    /* Mobile Toggle */
     #schema-toggle {
       display: none;
       position: fixed;
@@ -94,15 +278,6 @@
       text-align: center;
       color: #666;
       font-size: 0.85rem;
-    }
-
-    code {
-      background-color: #0d0d1a;
-      color: #ffd700;
-      padding: 0.15rem 0.4rem;
-      border-radius: 3px;
-      font-family: 'Courier New', monospace;
-      font-size: 0.9em;
     }
 
     @media (max-width: 768px) {
@@ -140,8 +315,389 @@
   <div id="app">
     <aside id="schema-panel">
       <h2>Database Schema</h2>
+
+      <div class="schema-table">
+        <div class="schema-table-name">planets</div>
+        <div class="schema-column"><span class="pk">id</span> INTEGER PK</div>
+        <div class="schema-column">name TEXT</div>
+        <div class="schema-column">region TEXT</div>
+        <div class="schema-column">population INTEGER</div>
+        <div class="schema-column">climate TEXT</div>
+      </div>
+
+      <div class="schema-table">
+        <div class="schema-table-name">characters</div>
+        <div class="schema-column"><span class="pk">id</span> INTEGER PK</div>
+        <div class="schema-column">name TEXT</div>
+        <div class="schema-column">species TEXT</div>
+        <div class="schema-column"><span class="fk-indicator">homeworld_id</span> &rarr; planets.id</div>
+        <div class="schema-column">affiliation TEXT</div>
+        <div class="schema-column">force_sensitive INTEGER</div>
+        <div class="schema-column">midi_chlorian_count INTEGER</div>
+      </div>
+
+      <div class="schema-table">
+        <div class="schema-table-name">starships</div>
+        <div class="schema-column"><span class="pk">id</span> INTEGER PK</div>
+        <div class="schema-column">name TEXT</div>
+        <div class="schema-column">class TEXT</div>
+        <div class="schema-column">crew_capacity INTEGER</div>
+        <div class="schema-column">hyperdrive_rating REAL</div>
+        <div class="schema-column">cost_credits INTEGER</div>
+      </div>
+
+      <div class="schema-table">
+        <div class="schema-table-name">battles</div>
+        <div class="schema-column"><span class="pk">id</span> INTEGER PK</div>
+        <div class="schema-column">name TEXT</div>
+        <div class="schema-column"><span class="fk-indicator">planet_id</span> &rarr; planets.id</div>
+        <div class="schema-column">era TEXT</div>
+        <div class="schema-column">outcome TEXT</div>
+      </div>
+
+      <div class="schema-table">
+        <div class="schema-table-name">battle_participants</div>
+        <div class="schema-column"><span class="pk">id</span> INTEGER PK</div>
+        <div class="schema-column"><span class="fk-indicator">battle_id</span> &rarr; battles.id</div>
+        <div class="schema-column"><span class="fk-indicator">character_id</span> &rarr; characters.id</div>
+        <div class="schema-column">role TEXT</div>
+        <div class="schema-column">survived INTEGER</div>
+      </div>
+
+      <div class="schema-table">
+        <div class="schema-table-name">character_starships</div>
+        <div class="schema-column"><span class="fk-indicator">character_id</span> &rarr; characters.id</div>
+        <div class="schema-column"><span class="fk-indicator">starship_id</span> &rarr; starships.id</div>
+      </div>
     </aside>
+
     <main id="tutorial-content">
+      <div id="loading-indicator">Initializing the Galactic Database...</div>
+
+      <!-- Section 1: SELECT Basics -->
+      <section id="section-1" class="tutorial-section" style="display:none">
+        <h2 class="section-title">1. The Galaxy Awaits</h2>
+        <div class="section-explanation">
+          <p>The <code>SELECT</code> statement retrieves data from one or more tables (relations) in a database. It is the most fundamental operation in SQL &mdash; every query you write begins here. The result of a <code>SELECT</code> is itself a relation: a set of rows (tuples) with named columns (attributes).</p>
+        </div>
+        <div class="example-block">
+          <h3>Retrieve all columns</h3>
+          <p>The asterisk (<code>*</code>) selects every column from the table.</p>
+          <div class="editor-block" id="editor-1a">
+            <textarea class="sql-editor" rows="2">SELECT * FROM characters LIMIT 10;</textarea>
+            <button class="run-btn" onclick="runQuery('1a')">&#9654; Run Query</button>
+            <div class="results-container"></div>
+            <div class="query-error" style="display:none"></div>
+          </div>
+        </div>
+        <div class="example-block">
+          <h3>Select specific columns with aliases</h3>
+          <p>Name the columns you need explicitly. Use <code>AS</code> to rename columns in the result.</p>
+          <div class="editor-block" id="editor-1b">
+            <textarea class="sql-editor" rows="3">SELECT name AS character_name,
+       species,
+       affiliation AS side
+FROM characters;</textarea>
+            <button class="run-btn" onclick="runQuery('1b')">&#9654; Run Query</button>
+            <div class="results-container"></div>
+            <div class="query-error" style="display:none"></div>
+          </div>
+        </div>
+        <div class="explore-prompt">
+          <strong>Explore:</strong> Try selecting just the <code>name</code> and <code>midi_chlorian_count</code> columns. What happens if you select a column that doesn't exist?
+        </div>
+      </section>
+
+      <!-- Section 2: WHERE -->
+      <section id="section-2" class="tutorial-section" style="display:none">
+        <h2 class="section-title">2. Filtering the Force</h2>
+        <div class="section-explanation">
+          <p>The <code>WHERE</code> clause filters rows based on a boolean predicate. Only rows for which the predicate evaluates to true are included in the result. You can combine conditions with <code>AND</code> and <code>OR</code>, test set membership with <code>IN</code>, perform pattern matching with <code>LIKE</code>, and check for missing values with <code>IS NULL</code>.</p>
+        </div>
+        <div class="example-block">
+          <h3>Filter by condition</h3>
+          <p>Find all Force-sensitive characters.</p>
+          <div class="editor-block" id="editor-2a">
+            <textarea class="sql-editor" rows="2">SELECT name, species, affiliation
+FROM characters WHERE force_sensitive = 1;</textarea>
+            <button class="run-btn" onclick="runQuery('2a')">&#9654; Run Query</button>
+            <div class="results-container"></div>
+            <div class="query-error" style="display:none"></div>
+          </div>
+        </div>
+        <div class="example-block">
+          <h3>Combine conditions and patterns</h3>
+          <p>Use <code>IN</code>, <code>AND</code>, <code>LIKE</code>, and <code>IS NULL</code> to build precise filters.</p>
+          <div class="editor-block" id="editor-2b">
+            <textarea class="sql-editor" rows="3">SELECT name, affiliation
+FROM characters
+WHERE affiliation IN ('Rebel Alliance', 'Resistance')
+  AND species = 'Human';</textarea>
+            <button class="run-btn" onclick="runQuery('2b')">&#9654; Run Query</button>
+            <div class="results-container"></div>
+            <div class="query-error" style="display:none"></div>
+          </div>
+        </div>
+        <div class="example-block">
+          <div class="editor-block" id="editor-2c">
+            <textarea class="sql-editor" rows="2">SELECT name, climate FROM planets WHERE name LIKE 'T%';</textarea>
+            <button class="run-btn" onclick="runQuery('2c')">&#9654; Run Query</button>
+            <div class="results-container"></div>
+            <div class="query-error" style="display:none"></div>
+          </div>
+        </div>
+        <div class="explore-prompt">
+          <strong>Explore:</strong> Find all Wookiee characters. Then find characters whose <code>midi_chlorian_count</code> is unknown (<code>IS NULL</code>).
+        </div>
+      </section>
+
+      <!-- Section 3: ORDER BY -->
+      <section id="section-3" class="tutorial-section" style="display:none">
+        <h2 class="section-title">3. Ordering the Council</h2>
+        <div class="section-explanation">
+          <p>The <code>ORDER BY</code> clause sorts the result set by one or more columns. By default, sorting is ascending (<code>ASC</code>). Use <code>DESC</code> for descending order. The <code>LIMIT</code> clause restricts the number of rows returned &mdash; useful for finding the "top N" results.</p>
+        </div>
+        <div class="example-block">
+          <h3>Top Force users by midi-chlorian count</h3>
+          <div class="editor-block" id="editor-3a">
+            <textarea class="sql-editor" rows="4">SELECT name, midi_chlorian_count
+FROM characters
+WHERE midi_chlorian_count IS NOT NULL
+ORDER BY midi_chlorian_count DESC
+LIMIT 5;</textarea>
+            <button class="run-btn" onclick="runQuery('3a')">&#9654; Run Query</button>
+            <div class="results-container"></div>
+            <div class="query-error" style="display:none"></div>
+          </div>
+        </div>
+        <div class="example-block">
+          <h3>Most populated planets</h3>
+          <div class="editor-block" id="editor-3b">
+            <textarea class="sql-editor" rows="3">SELECT name, population
+FROM planets
+ORDER BY population DESC LIMIT 5;</textarea>
+            <button class="run-btn" onclick="runQuery('3b')">&#9654; Run Query</button>
+            <div class="results-container"></div>
+            <div class="query-error" style="display:none"></div>
+          </div>
+        </div>
+        <div class="explore-prompt">
+          <strong>Explore:</strong> Find the 3 cheapest starships. Then the 5 with the largest crew capacity.
+        </div>
+      </section>
+
+      <!-- Section 4: JOINs -->
+      <section id="section-4" class="tutorial-section" style="display:none">
+        <h2 class="section-title">4. Joining the Alliance</h2>
+        <div class="section-explanation">
+          <p>A join combines rows from two or more tables based on a related column (the join predicate, typically a foreign key relationship). An <code>INNER JOIN</code> returns only rows with matches in both tables. A <code>LEFT JOIN</code> preserves all rows from the left table, filling NULLs where no match exists in the right table.</p>
+        </div>
+        <div class="example-block">
+          <h3>Characters with their homeworlds</h3>
+          <div class="editor-block" id="editor-4a">
+            <textarea class="sql-editor" rows="4">SELECT c.name, p.name AS homeworld, p.climate
+FROM characters c
+INNER JOIN planets p ON c.homeworld_id = p.id
+ORDER BY c.name;</textarea>
+            <button class="run-btn" onclick="runQuery('4a')">&#9654; Run Query</button>
+            <div class="results-container"></div>
+            <div class="query-error" style="display:none"></div>
+          </div>
+        </div>
+        <div class="example-block">
+          <h3>Characters and their starships (LEFT JOIN)</h3>
+          <div class="editor-block" id="editor-4b">
+            <textarea class="sql-editor" rows="5">SELECT c.name, s.name AS starship
+FROM characters c
+LEFT JOIN character_starships cs ON c.id = cs.character_id
+LEFT JOIN starships s ON cs.starship_id = s.id
+ORDER BY c.name;</textarea>
+            <button class="run-btn" onclick="runQuery('4b')">&#9654; Run Query</button>
+            <div class="results-container"></div>
+            <div class="query-error" style="display:none"></div>
+          </div>
+        </div>
+        <div class="example-block">
+          <h3>Multi-table join: who fought where</h3>
+          <div class="editor-block" id="editor-4c">
+            <textarea class="sql-editor" rows="5">SELECT c.name, b.name AS battle, bp.role
+FROM characters c
+INNER JOIN battle_participants bp ON c.id = bp.character_id
+INNER JOIN battles b ON bp.battle_id = b.id
+ORDER BY b.name, c.name;</textarea>
+            <button class="run-btn" onclick="runQuery('4c')">&#9654; Run Query</button>
+            <div class="results-container"></div>
+            <div class="query-error" style="display:none"></div>
+          </div>
+        </div>
+        <div class="explore-prompt">
+          <strong>Explore:</strong> Which characters don't have a starship? (Hint: <code>LEFT JOIN</code> + <code>WHERE ... IS NULL</code>)
+        </div>
+      </section>
+
+      <!-- Section 5: GROUP BY -->
+      <section id="section-5" class="tutorial-section" style="display:none">
+        <h2 class="section-title">5. The Power of Aggregation</h2>
+        <div class="section-explanation">
+          <p>Aggregate functions (<code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>) compute a single value from a set of rows. The <code>GROUP BY</code> clause partitions the result into groups, applying the aggregate to each group independently. The <code>HAVING</code> clause filters groups after aggregation &mdash; analogous to <code>WHERE</code> but operating on aggregated values.</p>
+        </div>
+        <div class="example-block">
+          <h3>Characters per affiliation</h3>
+          <div class="editor-block" id="editor-5a">
+            <textarea class="sql-editor" rows="4">SELECT affiliation, COUNT(*) AS total
+FROM characters
+GROUP BY affiliation
+ORDER BY total DESC;</textarea>
+            <button class="run-btn" onclick="runQuery('5a')">&#9654; Run Query</button>
+            <div class="results-container"></div>
+            <div class="query-error" style="display:none"></div>
+          </div>
+        </div>
+        <div class="example-block">
+          <h3>Starship statistics by class</h3>
+          <div class="editor-block" id="editor-5b">
+            <textarea class="sql-editor" rows="4">SELECT class,
+       AVG(crew_capacity) AS avg_crew,
+       MAX(cost_credits) AS most_expensive
+FROM starships GROUP BY class;</textarea>
+            <button class="run-btn" onclick="runQuery('5b')">&#9654; Run Query</button>
+            <div class="results-container"></div>
+            <div class="query-error" style="display:none"></div>
+          </div>
+        </div>
+        <div class="example-block">
+          <h3>HAVING: filter groups</h3>
+          <div class="editor-block" id="editor-5c">
+            <textarea class="sql-editor" rows="4">SELECT affiliation, COUNT(*) AS total
+FROM characters
+GROUP BY affiliation
+HAVING COUNT(*) > 3;</textarea>
+            <button class="run-btn" onclick="runQuery('5c')">&#9654; Run Query</button>
+            <div class="results-container"></div>
+            <div class="query-error" style="display:none"></div>
+          </div>
+        </div>
+        <div class="explore-prompt">
+          <strong>Explore:</strong> Find the average midi-chlorian count per affiliation (for force-sensitive characters only). Which affiliation has the strongest Force users?
+        </div>
+      </section>
+
+      <!-- Section 6: Subqueries -->
+      <section id="section-6" class="tutorial-section" style="display:none">
+        <h2 class="section-title">6. Subqueries: A Query Within</h2>
+        <div class="section-explanation">
+          <p>A subquery is a <code>SELECT</code> statement nested inside another query. A scalar subquery returns a single value and can appear wherever an expression is expected. An <code>IN</code> subquery returns a set of values for membership testing. A correlated subquery references the outer query and is evaluated once per outer row.</p>
+        </div>
+        <div class="example-block">
+          <h3>Scalar subquery: the most populated planet</h3>
+          <div class="editor-block" id="editor-6a">
+            <textarea class="sql-editor" rows="3">SELECT name, population
+FROM planets
+WHERE population = (SELECT MAX(population) FROM planets);</textarea>
+            <button class="run-btn" onclick="runQuery('6a')">&#9654; Run Query</button>
+            <div class="results-container"></div>
+            <div class="query-error" style="display:none"></div>
+          </div>
+        </div>
+        <div class="example-block">
+          <h3>IN subquery: characters from the Outer Rim</h3>
+          <div class="editor-block" id="editor-6b">
+            <textarea class="sql-editor" rows="3">SELECT name FROM characters
+WHERE homeworld_id IN
+  (SELECT id FROM planets WHERE region = 'Outer Rim');</textarea>
+            <button class="run-btn" onclick="runQuery('6b')">&#9654; Run Query</button>
+            <div class="results-container"></div>
+            <div class="query-error" style="display:none"></div>
+          </div>
+        </div>
+        <div class="example-block">
+          <h3>Correlated subquery: above-average Force users</h3>
+          <div class="editor-block" id="editor-6c">
+            <textarea class="sql-editor" rows="4">SELECT c.name, c.midi_chlorian_count
+FROM characters c
+WHERE c.midi_chlorian_count > (
+  SELECT AVG(midi_chlorian_count) FROM characters
+  WHERE midi_chlorian_count IS NOT NULL);</textarea>
+            <button class="run-btn" onclick="runQuery('6c')">&#9654; Run Query</button>
+            <div class="results-container"></div>
+            <div class="query-error" style="display:none"></div>
+          </div>
+        </div>
+        <div class="explore-prompt">
+          <strong>Explore:</strong> Find battles that took place on planets with population over 1 billion. Can you rewrite the IN subquery from example 2 as a JOIN?
+        </div>
+      </section>
+
+      <!-- Section 7: CTEs -->
+      <section id="section-7" class="tutorial-section" style="display:none">
+        <h2 class="section-title">7. CTEs: The High Ground</h2>
+        <div class="section-explanation">
+          <p>A Common Table Expression (CTE) defines a temporary named result set using the <code>WITH</code> clause. The CTE exists only for the duration of the query that follows it. CTEs improve readability by decomposing complex queries into logical, named steps. A recursive CTE references itself, enabling generation of sequences or traversal of hierarchical data.</p>
+        </div>
+        <div class="example-block">
+          <h3>Basic CTE: battle survival rates</h3>
+          <div class="editor-block" id="editor-7a">
+            <textarea class="sql-editor" rows="10">WITH battle_stats AS (
+  SELECT
+    b.name AS battle,
+    COUNT(*) AS fighters,
+    SUM(bp.survived) AS survivors
+  FROM battles b
+  JOIN battle_participants bp ON b.id = bp.battle_id
+  GROUP BY b.name
+)
+SELECT battle, fighters, survivors,
+  ROUND(100.0 * survivors / fighters, 1) AS survival_pct
+FROM battle_stats
+ORDER BY survival_pct;</textarea>
+            <button class="run-btn" onclick="runQuery('7a')">&#9654; Run Query</button>
+            <div class="results-container"></div>
+            <div class="query-error" style="display:none"></div>
+          </div>
+        </div>
+        <div class="example-block">
+          <h3>Chained CTEs: Force users by homeworld region</h3>
+          <div class="editor-block" id="editor-7b">
+            <textarea class="sql-editor" rows="13">WITH force_users AS (
+  SELECT c.name, c.midi_chlorian_count, c.homeworld_id
+  FROM characters c
+  WHERE c.force_sensitive = 1
+),
+regional_force AS (
+  SELECT p.region,
+    COUNT(*) AS force_count,
+    ROUND(AVG(fu.midi_chlorian_count), 0) AS avg_midichlorians
+  FROM force_users fu
+  JOIN planets p ON fu.homeworld_id = p.id
+  GROUP BY p.region
+)
+SELECT * FROM regional_force
+ORDER BY avg_midichlorians DESC;</textarea>
+            <button class="run-btn" onclick="runQuery('7b')">&#9654; Run Query</button>
+            <div class="results-container"></div>
+            <div class="query-error" style="display:none"></div>
+          </div>
+        </div>
+        <div class="example-block">
+          <h3>Recursive CTE: launch countdown</h3>
+          <div class="editor-block" id="editor-7c">
+            <textarea class="sql-editor" rows="8">WITH RECURSIVE countdown(n, label) AS (
+  SELECT 10, 'Launch sequence: 10'
+  UNION ALL
+  SELECT n - 1, 'Launch sequence: ' || (n - 1)
+  FROM countdown
+  WHERE n > 1
+)
+SELECT * FROM countdown;</textarea>
+            <button class="run-btn" onclick="runQuery('7c')">&#9654; Run Query</button>
+            <div class="results-container"></div>
+            <div class="query-error" style="display:none"></div>
+          </div>
+        </div>
+        <div class="explore-prompt">
+          <strong>Explore:</strong> Write a CTE that finds which affiliation has the best battle survival rate. Chain two CTEs: one for survival stats per character, one for aggregation by affiliation.
+        </div>
+      </section>
     </main>
   </div>
 
@@ -153,8 +709,8 @@
 
   <script src="https://sql.js.org/dist/sql-wasm.js"></script>
   <script>
-    // ABOUTME: SQL.js initialization and Star Wars database schema creation.
-    // ABOUTME: Creates 6 tables with foreign key relationships for the tutorial.
+    // ABOUTME: SQL.js initialization, Star Wars database, and query execution engine.
+    // ABOUTME: Handles database setup, query running, result rendering, and UI interactions.
 
     let db;
     window.dbReady = false;
@@ -308,7 +864,7 @@
         INSERT INTO battles VALUES (10, 'Duel on Cloud City', 11, 'Original Trilogy', 'Imperial Victory');
       `);
 
-      // Battle Participants (42 rows)
+      // Battle Participants (43 rows)
       db.run(`
         INSERT INTO battle_participants VALUES (1, 1, 1, 'Pilot', 1);
         INSERT INTO battle_participants VALUES (2, 1, 3, 'Pilot', 1);
@@ -380,13 +936,82 @@
       `);
 
       window.dbReady = true;
+
+      // Hide loading, show tutorial sections
+      document.getElementById('loading-indicator').style.display = 'none';
+      document.querySelectorAll('.tutorial-section').forEach(function(section) {
+        section.style.display = 'block';
+      });
     }
 
-    initDatabase();
+    // Query execution engine
+    function runQuery(editorId) {
+      var block = document.getElementById('editor-' + editorId);
+      var textarea = block.querySelector('.sql-editor');
+      var resultsContainer = block.querySelector('.results-container');
+      var errorDiv = block.querySelector('.query-error');
+      var sql = textarea.value.trim();
 
+      // Clear previous results
+      resultsContainer.innerHTML = '';
+      errorDiv.style.display = 'none';
+      errorDiv.textContent = '';
+
+      if (!sql) return;
+
+      try {
+        var results = db.exec(sql);
+        if (results.length === 0) {
+          resultsContainer.innerHTML = '<p style="color:#888;font-style:italic;">Query executed successfully. No rows returned.</p>';
+          return;
+        }
+
+        var result = results[0];
+        var table = '<table class="results-table"><thead><tr>';
+        for (var i = 0; i < result.columns.length; i++) {
+          table += '<th>' + escapeHtml(result.columns[i]) + '</th>';
+        }
+        table += '</tr></thead><tbody>';
+        for (var r = 0; r < result.values.length; r++) {
+          table += '<tr>';
+          for (var c = 0; c < result.values[r].length; c++) {
+            var val = result.values[r][c];
+            table += '<td>' + (val === null ? '<span style="color:#666">NULL</span>' : escapeHtml(String(val))) + '</td>';
+          }
+          table += '</tr>';
+        }
+        table += '</tbody></table>';
+        resultsContainer.innerHTML = table;
+      } catch (err) {
+        errorDiv.textContent = err.message;
+        errorDiv.style.display = 'block';
+      }
+    }
+
+    function escapeHtml(text) {
+      var div = document.createElement('div');
+      div.appendChild(document.createTextNode(text));
+      return div.innerHTML;
+    }
+
+    // Tab key handler for SQL editors
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Tab' && e.target.classList.contains('sql-editor')) {
+        e.preventDefault();
+        var start = e.target.selectionStart;
+        var end = e.target.selectionEnd;
+        e.target.value = e.target.value.substring(0, start) + '  ' + e.target.value.substring(end);
+        e.target.selectionStart = e.target.selectionEnd = start + 2;
+      }
+    });
+
+    // Schema toggle for mobile
     document.getElementById('schema-toggle').addEventListener('click', function() {
       document.getElementById('schema-panel').classList.toggle('schema-visible');
     });
+
+    // Initialize database
+    initDatabase();
   </script>
 </body>
 </html>
